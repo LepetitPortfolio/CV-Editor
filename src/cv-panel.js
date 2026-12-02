@@ -230,10 +230,10 @@ function renderCompetencesTab()
 function renderSoftSkillTab()
 {
     const c = cv;
-  return rubriqueToggle("Softskill", "Soft-skills", c.softskill.length === 0)
+  return rubriqueToggle("Softskill", "Qualités", c.softskill.length === 0)
     + `<div class="field" style="margin-top:.7rem"><label>Synthèse des soft-skills ${tip("Optionnel — affichée en tête de la rubrique.")}</label>
       <textarea data-bind="softskillSynthese" rows="2" placeholder="Ex. Curiosité, rigueur et écoute : je traduis les besoins des équipes en solutions concrètes.">${esc(c.softskillSynthese)}</textarea>
-      <div class="hint">Affichée en tête de la section « Compétences transversales », au-dessus de la liste.</div></div>`
+      <div class="hint">Affichée en tête de la section « Qualités », au-dessus de la liste.</div></div>`
     + c.softskill.map((s, i) => `
       <div class="exp-card" data-card="softskill" data-index="${i}">
         ${itemTools("softskill", i, s, c.softskill.length)}
@@ -243,7 +243,7 @@ function renderSoftSkillTab()
           <div class="field"><label>Description</label><input data-softskill="${i}" data-key="desc" value="${esc(s.desc)}"></div>
         </div>
       </div>`).join("")
-      + `<button class="add-btn" id="btn-add-softskill">+ Ajouter un Soft skill</button>`;
+      + `<button class="add-btn" id="btn-add-softskill">+ Ajouter une qualité</button>`;
 }
 
 // Onglet Autres Informations : sections libres (libellé + liste d'infos,
@@ -428,7 +428,7 @@ function renderAnalyseTab()
 function renderCalibrageRapport()
 {
   if (!calibrageRapport) return "";
-  const labels = { experiences: "Expériences", competences: "Compétences", softskill: "Soft-skills", autresinformations: "Autres informations" };
+  const labels = { experiences: "Expériences", competences: "Compétences", softskill: "Qualités", autresinformations: "Autres informations" };
   return `
       <div class="alert info">
         <strong>CV calibré sur l'offre.</strong>

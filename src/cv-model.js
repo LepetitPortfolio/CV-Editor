@@ -29,7 +29,7 @@ const SECTION_LABELS =
   Accroche: "Profil (accroche)",
   Experiences: "Expériences",
   Competences: "Compétences",
-  Softskill: "Soft-skills",
+  Softskill: "Qualités",
   Formations: "Formations",
   Autres: "Autres informations"
 };
