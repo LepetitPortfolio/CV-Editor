@@ -24,7 +24,7 @@ function rubrique(key, arr)
     : [];
 }
 
-// Phrase de synthèse des soft-skills (onglet Soft-Skill) : affichée
+// Phrase de Synthèse des Qualités (onglet Soft-Skill) : affichée
 // en tête de section. La section s'affiche si la synthèse OU la
 // liste est remplie — la synthèse peut donc vivre SEULE (une phrase
 // de synthèse sans liste détaillée est un choix de CV valide).

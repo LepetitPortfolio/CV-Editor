@@ -231,7 +231,7 @@ function renderSoftSkillTab()
 {
     const c = cv;
   return rubriqueToggle("Softskill", "Qualités", c.softskill.length === 0)
-    + `<div class="field" style="margin-top:.7rem"><label>Synthèse des soft-skills ${tip("Optionnel — affichée en tête de la rubrique.")}</label>
+    + `<div class="field" style="margin-top:.7rem"><label>Synthèse des Qualités ${tip("Optionnel — affichée en tête de la rubrique.")}</label>
       <textarea data-bind="softskillSynthese" rows="2" placeholder="Ex. Curiosité, rigueur et écoute : je traduis les besoins des équipes en solutions concrètes.">${esc(c.softskillSynthese)}</textarea>
       <div class="hint">Affichée en tête de la section « Qualités », au-dessus de la liste.</div></div>`
     + c.softskill.map((s, i) => `
