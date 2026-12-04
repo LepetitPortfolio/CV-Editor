@@ -1,0 +1,38 @@
+PACK DE LICENCE — CV-EDITOR
+===========================
+
+Contenu :
+- LICENSE : texte de la PolyForm Noncommercial 1.0.0 et Required Notice.
+- NOTICE : attribution et rappel de périmètre.
+- README-LICENSE-SECTION.md : section à intégrer au README.md existant.
+- HEADER-JAVASCRIPT.txt : en-tête pour les fichiers .js.
+- HEADER-CSS.txt : en-tête pour les fichiers .css.
+- HEADER-HTML.txt : en-tête pour les fichiers .html.
+- MODELE-AUTORISATION-COMMERCIALE.md : trame de négociation d'une permission commerciale.
+
+Installation conseillée à la racine du dépôt :
+1. Ajouter LICENSE.
+2. Ajouter NOTICE.
+3. Copier la section pertinente de README-LICENSE-SECTION.md dans README.md.
+4. Ajouter les en-têtes aux nouveaux fichiers originaux, et aux fichiers
+   existants si cela ne gêne pas leur structure.
+5. Adapter l'année si le projet comporte des contributions créées à d'autres
+   dates. Ne pas attribuer à Simon Lepetit des éléments écrits par des tiers.
+
+IMPORTANT — VÉRIFICATION AVANT PUBLICATION
+- Vérifier que Simon Lepetit détient les droits nécessaires sur tout le code
+  auquel la licence est appliquée.
+- Inventorier les polices, icônes, bibliothèques, images et extraits tiers ;
+  conserver leurs licences et mentions distinctes.
+- Si des contributions d'autres auteurs existent, vérifier leurs droits et
+  obtenir les autorisations nécessaires avant de les inclure dans la portée
+  de cette licence.
+- La PolyForm Noncommercial interdit les usages commerciaux couverts sans
+  autorisation, mais l'interprétation de « noncommercial » dépend du contexte.
+  Une entreprise, une association ou un usage financé ne doit pas être
+  qualifié automatiquement sans analyser la définition de la licence.
+- Le modèle d'autorisation commerciale est une base de discussion, pas un
+  contrat juridiquement validé.
+
+Texte officiel :
+https://polyformproject.org/licenses/noncommercial/1.0.0
