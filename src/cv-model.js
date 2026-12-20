@@ -1,5 +1,12 @@
 "use strict";
 
+// Libellé framework du CV dans la langue courante.
+// clé inconnue → la clé elle-même (bug jamais silencieux).
+function libelleCv(cle)
+{
+  return LIBELLES_CV[cvLangue()][cle] ?? cle;
+}
+
 // ============================================================
 // cv-model.js (v5) — Modèle de données & état global
 // Expose : STORAGE_KEY, DEFAULT_CV, CV_FONTS, save(),
@@ -39,6 +46,7 @@ const DEFAULT_CV =
   nom: "Gérard Bouchard",
   photo : "",
   titre: "",
+  langue: "fr",
   accroche: "",
   adresse:
   {
@@ -496,6 +504,13 @@ function validerCv(data)
   if (!c || typeof c !== "object" || Array.isArray(c))
   { delete net.customisation; anomalies.push("« customisation » ignoré (objet attendu)"); return { cv: net, anomalies }; }
 
+  // langue : "en" ou rien — toute autre valeur retombe sur le défaut "fr".
+  if (net.customisation && net.customisation.langue !== undefined && net.customisation.langue !== "en")
+  {
+    net.customisation.langue = "fr";
+  }
+
+
   SCHEMA_CUSTO_NUM.forEach((f) =>
   {
     if (c[f] === undefined || typeof c[f] === "number") return;
@@ -602,3 +617,49 @@ function ordreSectionsEffectif()
 }
 
 normalizePolice(); // appelé à chaque chargement (localStorage ou défaut)
+
+// Libellés du CV écrits par le FRAMEWORK (pas par l'utilisateur) :
+// titres de sections, suffixe « - aujourd'hui », valeurs de secours.
+// La langue est un choix de customisation (customisation.langue) :
+// le libellé() du CV passe par cvLangue(). L'INTERFACE de l'éditeur,
+// elle, reste en français — ce switch ne parle que pour le CV.
+const LIBELLES_CV =
+{
+  fr:
+  {
+    profil: "Profil",
+    experiences: "Expérience professionnelle",
+    competences: "Compétences",
+    competencesCles: "Compétences clés",
+    qualites: "Qualités",
+    formation: "Formation",
+    aujourdhui: "aujourd'hui",
+    defautNom: "Votre nom",
+    defautTitre: "Votre titre",
+    defautPoste: "Poste",
+    defautTel: "06 ...",
+    defautMail: "mail@example.com"
+  },
+  en:
+  {
+    profil: "Profile",
+    experiences: "Professional experience",
+    competences: "Skills",
+    competencesCles: "Key skills",
+    qualites: "Soft skills",
+    formation: "Education",
+    aujourdhui: "present",
+    defautNom: "Your name",
+    defautTitre: "Your title",
+    defautPoste: "Position",
+    defautTel: "06 ...",
+    defautMail: "mail@example.com"
+  }
+};
+
+// Langue effective du CV : "en" si explicitement choisi, "fr" sinon
+// (absent, null, typo d'un JSON importé — la validation nettoie déjà).
+function cvLangue()
+{
+  return cv.customisation?.langue === "fr" ? "fr" : "en";
+}

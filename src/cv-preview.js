@@ -1,5 +1,9 @@
 "use strict";
 
+// Libellés de la langue courante (customisation.langue) — un seul
+// appel par rendu, partagé par les 6 templates.
+const L = () => LIBELLES_CV[cvLangue()];
+
 // ============================================================
 // cv-preview.js (v5) — Rendu de l'aperçu du CV (6 templates)
 // Expose : renderPreview + 1 sous-fonction par template
@@ -19,9 +23,7 @@ function rubriqueVisible(key)
 // filtrées ICI — un seul point de contrôle pour les 6 templates.
 function rubrique(key, arr)
 {
-  return rubriqueVisible(key)
-    ? arr.filter((it) => it?.affiche !== false)
-    : [];
+  return rubriqueVisible(key) ? arr.filter((it) => it?.affiche !== false) : [];
 }
 
 // Phrase de Synthèse des Qualités (onglet Soft-Skill) : affichée
@@ -186,8 +188,8 @@ function PreviewClassiqueCV(_CV)
   const contacts = `
                     <div class="cv-contact"><strong>Adresse : </strong><br>${esc(_CV.adresse.ligne1) || ""}${esc(_CV.adresse.ligne2) ? `<br>${esc(_CV.adresse.ligne2)}` : ""}</div>
                     <div class="cv-contact">${[esc(_CV.adresse.codePostal), esc(_CV.adresse.ville), esc(_CV.adresse.pays)].filter(Boolean).map((s) => s.trim()).filter(Boolean).join(" ")}</div>
-                    <div class="cv-contact"><strong>Tel : </strong>${esc(_CV.tel) || "06 ..."}</div>
-                    <div class="cv-contact"><strong>Mail : </strong>${esc(_CV.email) || "mail@example.com"}</div>
+                    <div class="cv-contact"><strong>Tel : </strong>${esc(_CV.tel) || L().defautTel}</div>
+                    <div class="cv-contact"><strong>Mail : </strong>${esc(_CV.email) || L().defautMail}</div>
                     ${mentionProfils(_CV) ? `<div class="cv-contact">${mentionProfils(_CV)}</div>` : ""}`
 
   // Liens : en <span> (inline) pour que les séparateurs "·" s'affichent
@@ -216,8 +218,8 @@ function PreviewClassiqueCV(_CV)
   const exps = rubrique("Experiences", _CV.experiences).map((e) => `
     <div class="cv-job">
       <div class="cv-job-head">
-        <div class="cv-job-title">${esc(e.poste) || "Poste"} — <span class="company">${esc(e.entreprise)}</span></div>
-        <div class="cv-job-dates">${esc(e.debut)}${e.fin ? " - " + esc(e.fin) : " - aujourd'hui"}${e.lieu ? " · " + esc(e.lieu) : ""}</div>
+        <div class="cv-job-title">${esc(e.poste) || L().defautPoste} — <span class="company">${esc(e.entreprise)}</span></div>
+        <div class="cv-job-dates">${esc(e.debut)}${e.fin ? " - " + esc(e.fin) : " - " + L().aujourdhui}${e.lieu ? " · " + esc(e.lieu) : ""}</div>
       </div>
       <ul>${e.missions.filter(Boolean).map((m) => `<li>${esc(m)}</li>`).join("")}</ul>
     </div>`).join("");
@@ -236,19 +238,19 @@ function PreviewClassiqueCV(_CV)
 
   const sections =
   {
-    Accroche: rubriqueVisible("Accroche") && _CV.accroche?.trim() ? `<div class="cv-section-title">Profil</div><div class="cv-accroche">${esc(_CV.accroche)}</div>` : "",
-    Experiences: exps ? `<div class="cv-section-title">Expériences professionnelles</div>${exps}` : "",
-    Competences: skills ? `<div class="cv-section-title">Compétences</div>${skills}` : "",
-    Softskill: rubriqueVisible("Softskill") && (softsk || (_CV.softskillSynthese || "").trim()) ? `<div class="cv-section-title">Qualités</div>${syntheseSoftskill(_CV, "cv-SoftSkill-libelle")}${softsk}` : "",
-    Formations: formations ? `<div class="cv-section-title">Formation</div>${formations}` : "",
+    Accroche: rubriqueVisible("Accroche") ? accroche(_CV.accroche, L().profil) : "",
+    Experiences: exps ? `<h2 class="tm-h2">${L().experiences}</h2>${exps}` : "",
+    Competences: skills ? `<h2 class="tm-h2">${L().competences}</h2>${skills}` : "",
+    Softskill: rubriqueVisible("Softskill") && (softsk || (_CV.softskillSynthese || "").trim()) ? `<h2 class="tm-h2">${L().qualites}</h2>${syntheseSoftskill(_CV, "tm-p")}${softsk}` : "",
+    Formations: formations ? `<h2 class="tm-h2">${L().formation}</h2>${formations}` : "",
     Autres: autreinfo
   };
 
   $("#cv-preview").innerHTML = `
     <div class="cv-header">
       ${photo}
-      <h1>${esc(_CV.nom) || "Votre nom"}</h1>
-      <div class="cv-title">${esc(_CV.titre) || "Votre titre"}</div>
+      <h1>${esc(_CV.nom) || L().defautNom}</h1>
+      <div class="cv-title">${esc(_CV.titre) || L().defautTitre}</div>
       <div class="cv-contact">${contacts}</div>
       ${links ? `<div class="cv-contact">${links}</div>` : ""}
     </div>
@@ -288,13 +290,12 @@ function PreviewModerneCV(_CV)
     links
   ].filter(Boolean);
 
-  const accroche = (acc) => acc && acc.trim()
-    ? `<h2 class="tm-h2">Profil</h2><p class="tm-p">${esc(acc)}</p>` : "";
+  const accroche = (acc, titre) => acc && acc.trim() ? `<h2 class="tm-h2">${esc(titre)}</h2><p class="tm-p">${esc(acc)}</p>` : "";
 
   // Expériences : « Poste — Entreprise » + dates · lieu
   const exps = rubrique("Experiences", _CV.experiences).map((e) => `
-    <h3 class="tm-h3">${esc(e.poste) || "Poste"}${e.entreprise ? " — " + esc(e.entreprise) : ""}</h3>
-    <p class="tm-job-meta">${esc(e.debut)}${e.fin ? " - " + esc(e.fin) : " - aujourd'hui"}${e.lieu ? " · " + esc(e.lieu) : ""}</p>
+    <h3 class="tm-h3">${esc(e.poste) || L().defautPoste}${e.entreprise ? " — " + esc(e.entreprise) : ""}</h3>
+    <p class="tm-job-meta">${esc(e.debut)}${e.fin ? " - " + esc(e.fin) : " - " + L().aujourdhui}${e.lieu ? " · " + esc(e.lieu) : ""}</p>
     ${e.missions.filter(Boolean).length ? `<ul class="tm-ul">${e.missions.filter(Boolean).map((m) => `<li>${esc(m)}</li>`).join("")}</ul>` : ""}
   `).join("");
 
@@ -323,19 +324,19 @@ function PreviewModerneCV(_CV)
 
   const sections =
   {
-    Accroche: rubriqueVisible("Accroche") ? accroche(_CV.accroche) : "",
-    Experiences: exps ? `<h2 class="tm-h2">Expérience professionnelle</h2>${exps}` : "",
-    Competences: skills ? `<h2 class="tm-h2">Compétences</h2>${skills}` : "",
-    Softskill: rubriqueVisible("Softskill") && (softsk || (_CV.softskillSynthese || "").trim()) ? `<h2 class="tm-h2">Qualités</h2>${syntheseSoftskill(_CV, "tm-p")}${softsk}` : "",
-    Formations: formations ? `<h2 class="tm-h2">Formation</h2>${formations}` : "",
+    Accroche: rubriqueVisible("Accroche") ? accroche(_CV.accroche, L().profil) : "",
+    Experiences: exps ? `<h2 class="tm-h2">${L().experiences}</h2>${exps}` : "",
+    Competences: skills ? `<h2 class="tm-h2">${L().competences}</h2>${skills}` : "",
+    Softskill: rubriqueVisible("Softskill") && (softsk || (_CV.softskillSynthese || "").trim()) ? `<h2 class="tm-h2">${L().qualites}</h2>${syntheseSoftskill(_CV, "tm-p")}${softsk}` : "",
+    Formations: formations ? `<h2 class="tm-h2">${L().formation}</h2>${formations}` : "",
     Autres: autres
   };
 
   page.innerHTML = `
     <header class="tm-header">
       ${photo}
-      <h1 class="tm-h1">${esc(_CV.nom) || "Votre nom"}</h1>
-      <p class="tm-role">${esc(_CV.titre) || "Votre titre"}</p>
+      <h1 class="tm-h1">${esc(_CV.nom) || L().defautNom}</h1>
+      <p class="tm-role">${esc(_CV.titre) || L().defautTitre}</p>
       <p class="tm-contact">${contactLines.join("<br>")}</p>
     </header>
     <div class="tm-body">
@@ -388,8 +389,8 @@ function PreviewMinimalisteCV(_CV)
 
   // Expériences : « Poste — Entreprise » + dates · lieu
   const exps = rubrique("Experiences", _CV.experiences).map((e) => `
-    <h3 class="mn-h3">${esc(e.poste) || "Poste"}${e.entreprise ? " — " + esc(e.entreprise) : ""}</h3>
-    <p class="mn-job-meta">${esc(e.debut)}${e.fin ? " - " + esc(e.fin) : " - aujourd'hui"}${e.lieu ? " · " + esc(e.lieu) : ""}</p>
+    <h3 class="mn-h3">${esc(e.poste) || L().defautPoste}${e.entreprise ? " — " + esc(e.entreprise) : ""}</h3>
+    <p class="mn-job-meta">${esc(e.debut)}${e.fin ? " - " + esc(e.fin) : " - " + L().aujourdhui}${e.lieu ? " · " + esc(e.lieu) : ""}</p>
     ${e.missions.filter(Boolean).length ? `<ul class="mn-ul">${e.missions.filter(Boolean).map((m) => `<li>${esc(m)}</li>`).join("")}</ul>` : ""}
   `).join("");
 
@@ -418,18 +419,18 @@ function PreviewMinimalisteCV(_CV)
 
   const sections =
   {
-    Accroche: rubriqueVisible("Accroche") && _CV.accroche?.trim() ? `<h2 class="mn-h2">Profil</h2><p class="mn-p">${esc(_CV.accroche)}</p>` : "",
-    Experiences: exps ? `<h2 class="mn-h2">Expérience professionnelle</h2>${exps}` : "",
-    Competences: skills ? `<h2 class="mn-h2">Compétences</h2>${skills}` : "",
-    Softskill: rubriqueVisible("Softskill") && (softsk || (_CV.softskillSynthese || "").trim()) ? `<h2 class="mn-h2">Qualités</h2>${syntheseSoftskill(_CV, "mn-p")}${softsk}` : "",
-    Formations: formations ? `<h2 class="mn-h2">Formation</h2>${formations}` : "",
+    Accroche: rubriqueVisible("Accroche") ? accroche(_CV.accroche, L().profil) : "",
+    Experiences: exps ? `<h2 class="tm-h2">${L().experiences}</h2>${exps}` : "",
+    Competences: skills ? `<h2 class="tm-h2">${L().competences}</h2>${skills}` : "",
+    Softskill: rubriqueVisible("Softskill") && (softsk || (_CV.softskillSynthese || "").trim()) ? `<h2 class="tm-h2">${L().qualites}</h2>${syntheseSoftskill(_CV, "tm-p")}${softsk}` : "",
+    Formations: formations ? `<h2 class="tm-h2">${L().formation}</h2>${formations}` : "",
     Autres: autres
   };
 
   page.innerHTML = `
     ${photo}
-    <h1 class="mn-h1">${esc(_CV.nom) || "Votre nom"}</h1>
-    <p class="mn-role">${esc(_CV.titre) || "Votre titre"}</p>
+    <h1 class="mn-h1">${esc(_CV.nom) || L().defautNom}</h1>
+    <p class="mn-role">${esc(_CV.titre) || L().defautTitre}</p>
     <p class="mn-contact">${contactLines.join("<br>")}</p>
   ` + sectionsOrdonnees(sections);
 }
@@ -477,8 +478,8 @@ function PreviewElegantSerifCV(_CV)
 
   // Expériences : « Poste — Entreprise » + dates · lieu (en italique)
   const exps = rubrique("Experiences", _CV.experiences).map((e) => `
-    <h3 class="es-h3">${esc(e.poste) || "Poste"}${e.entreprise ? " — " + esc(e.entreprise) : ""}</h3>
-    <p class="es-job-meta">${esc(e.debut)}${e.fin ? " - " + esc(e.fin) : " - aujourd'hui"}${e.lieu ? " · " + esc(e.lieu) : ""}</p>
+    <h3 class="es-h3">${esc(e.poste) || L().defautPoste}${e.entreprise ? " — " + esc(e.entreprise) : ""}</h3>
+    <p class="es-job-meta">${esc(e.debut)}${e.fin ? " - " + esc(e.fin) : " - " + L().aujourdhui}${e.lieu ? " · " + esc(e.lieu) : ""}</p>
     ${e.missions.filter(Boolean).length ? `<ul class="es-ul">${e.missions.filter(Boolean).map((m) => `<li>${esc(m)}</li>`).join("")}</ul>` : ""}
   `).join("");
 
@@ -507,18 +508,18 @@ function PreviewElegantSerifCV(_CV)
 
   const sections =
   {
-    Accroche: rubriqueVisible("Accroche") && _CV.accroche?.trim() ? `<h2 class="es-h2">Profil</h2><p class="es-p">${esc(_CV.accroche)}</p>` : "",
-    Experiences: exps ? `<h2 class="es-h2">Expérience professionnelle</h2>${exps}` : "",
-    Competences: skills ? `<h2 class="es-h2">Compétences</h2>${skills}` : "",
-    Softskill: rubriqueVisible("Softskill") && (softsk || (_CV.softskillSynthese || "").trim()) ? `<h2 class="es-h2">Qualités</h2>${syntheseSoftskill(_CV, "es-p")}${softsk}` : "",
-    Formations: formations ? `<h2 class="es-h2">Formation</h2>${formations}` : "",
+    Accroche: rubriqueVisible("Accroche") ? accroche(_CV.accroche, L().profil) : "",
+    Experiences: exps ? `<h2 class="tm-h2">${L().experiences}</h2>${exps}` : "",
+    Competences: skills ? `<h2 class="tm-h2">${L().competences}</h2>${skills}` : "",
+    Softskill: rubriqueVisible("Softskill") && (softsk || (_CV.softskillSynthese || "").trim()) ? `<h2 class="tm-h2">${L().qualites}</h2>${syntheseSoftskill(_CV, "tm-p")}${softsk}` : "",
+    Formations: formations ? `<h2 class="tm-h2">${L().formation}</h2>${formations}` : "",
     Autres: autres
   };
 
   page.innerHTML = `
     ${photo}
-    <h1 class="es-h1">${esc(_CV.nom) || "Votre nom"}</h1>
-    <p class="es-role">${esc(_CV.titre) || "Votre titre"}</p>
+    <h1 class="es-h1">${esc(_CV.nom) || L().defautNom}</h1>
+    <p class="es-role">${esc(_CV.titre) || L().defautTitre}</p>
     <p class="es-contact">${contactLines.join("<br>")}</p>
   ` + sectionsOrdonnees(sections);
 }
@@ -562,8 +563,8 @@ function PreviewSuisseCV(_CV)
 
   // Expériences : « POSTE — ENTREPRISE » + dates · lieu (majuscules via CSS)
   const exps = rubrique("Experiences", _CV.experiences).map((e) => `
-    <h3 class="su-h3">${esc(e.poste) || "Poste"}${e.entreprise ? " — " + esc(e.entreprise) : ""}</h3>
-    <p class="su-job-meta">${esc(e.debut)}${e.fin ? " - " + esc(e.fin) : " - aujourd'hui"}${e.lieu ? " · " + esc(e.lieu) : ""}</p>
+    <h3 class="su-h3">${esc(e.poste) || L().defautPoste}${e.entreprise ? " — " + esc(e.entreprise) : ""}</h3>
+    <p class="su-job-meta">${esc(e.debut)}${e.fin ? " - " + esc(e.fin) : " - " + L().aujourdhui}${e.lieu ? " · " + esc(e.lieu) : ""}</p>
     ${e.missions.filter(Boolean).length ? `<ul class="su-ul">${e.missions.filter(Boolean).map((m) => `<li>${esc(m)}</li>`).join("")}</ul>` : ""}
   `).join("");
 
@@ -592,18 +593,18 @@ function PreviewSuisseCV(_CV)
 
   const sections =
   {
-    Accroche: rubriqueVisible("Accroche") && _CV.accroche?.trim() ? `<h2 class="su-h2">Profil</h2><p class="su-p">${esc(_CV.accroche)}</p>` : "",
-    Experiences: exps ? `<h2 class="su-h2">Expérience professionnelle</h2>${exps}` : "",
-    Competences: skills ? `<h2 class="su-h2">Compétences</h2>${skills}` : "",
-    Softskill: rubriqueVisible("Softskill") && (softsk || (_CV.softskillSynthese || "").trim()) ? `<h2 class="su-h2">Qualités</h2>${syntheseSoftskill(_CV, "su-p")}${softsk}` : "",
-    Formations: formations ? `<h2 class="su-h2">Formation</h2>${formations}` : "",
+    Accroche: rubriqueVisible("Accroche") ? accroche(_CV.accroche, L().profil) : "",
+    Experiences: exps ? `<h2 class="tm-h2">${L().experiences}</h2>${exps}` : "",
+    Competences: (rubriqueVisible("Competences") && chips ? `<h2 class="ch-h2">${L().competencesCles}</h2><ul class="ch-chips">${chips}</ul>` : "") + (skills ? `${skills}` : ""),
+    Softskill: rubriqueVisible("Softskill") && (softsk || (_CV.softskillSynthese || "").trim()) ? `<h2 class="tm-h2">${L().qualites}</h2>${syntheseSoftskill(_CV, "tm-p")}${softsk}` : "",
+    Formations: formations ? `<h2 class="tm-h2">${L().formation}</h2>${formations}` : "",
     Autres: autres
   };
 
   page.innerHTML = `
     ${photo}
-    <h1 class="su-h1">${esc(_CV.nom) || "Votre nom"}</h1>
-    <p class="su-role">${esc(_CV.titre) || "Votre titre"}</p>
+    <h1 class="su-h1">${esc(_CV.nom) || L().defautNom}</h1>
+    <p class="su-role">${esc(_CV.titre) || L().defautTitre}</p>
     <p class="su-contact">${contactLines.join("<br>")}</p>
   ` + sectionsOrdonnees(sections);
 }
@@ -682,8 +683,8 @@ function PreviewCompetencesCV(_CV)
 
   // Expériences : « Poste — Entreprise » + dates · lieu
   const exps = rubrique("Experiences", _CV.experiences).map((e) => `
-    <h3 class="ch-h3">${esc(e.poste) || "Poste"}${e.entreprise ? " — " + esc(e.entreprise) : ""}</h3>
-    <p class="ch-job-meta">${esc(e.debut)}${e.fin ? " - " + esc(e.fin) : " - aujourd'hui"}${e.lieu ? " · " + esc(e.lieu) : ""}</p>
+    <h3 class="ch-h3">${esc(e.poste) || L().defautPoste}${e.entreprise ? " — " + esc(e.entreprise) : ""}</h3>
+    <p class="ch-job-meta">${esc(e.debut)}${e.fin ? " - " + esc(e.fin) : " - " + L().aujourdhui}${e.lieu ? " · " + esc(e.lieu) : ""}</p>
     ${e.missions.filter(Boolean).length ? `<ul class="ch-ul">${e.missions.filter(Boolean).map((m) => `<li>${esc(m)}</li>`).join("")}</ul>` : ""}
   `).join("");
 
@@ -702,19 +703,19 @@ function PreviewCompetencesCV(_CV)
   // choisi place donc le bloc « Compétences clés » avec les détails.
   const sections =
   {
-    Accroche: rubriqueVisible("Accroche") && _CV.accroche?.trim() ? `<h2 class="ch-h2">Profil</h2><p class="ch-p">${esc(_CV.accroche)}</p>` : "",
-    Experiences: exps ? `<h2 class="ch-h2">Expérience professionnelle</h2>${exps}` : "",
-    Competences: (rubriqueVisible("Competences") && chips ? `<h2 class="ch-h2">Compétences clés</h2><ul class="ch-chips">${chips}</ul>` : "") + (skills ? `${skills}` : ""),
-    Softskill: rubriqueVisible("Softskill") && (softsk || (_CV.softskillSynthese || "").trim()) ? `<h2 class="ch-h2">Qualités</h2>${syntheseSoftskill(_CV, "ch-p")}${softsk}` : "",
-    Formations: formations ? `<h2 class="ch-h2">Formation</h2>${formations}` : "",
+    Accroche: rubriqueVisible("Accroche") ? accroche(_CV.accroche, L().profil) : "",
+    Experiences: exps ? `<h2 class="tm-h2">${L().experiences}</h2>${exps}` : "",
+    Competences: skills ? `<h2 class="tm-h2">${L().competences}</h2>${skills}` : "",
+    Softskill: rubriqueVisible("Softskill") && (softsk || (_CV.softskillSynthese || "").trim()) ? `<h2 class="tm-h2">${L().qualites}</h2>${syntheseSoftskill(_CV, "tm-p")}${softsk}` : "",
+    Formations: formations ? `<h2 class="tm-h2">${L().formation}</h2>${formations}` : "",
     Autres: autres
   };
 
   page.innerHTML = `
     <div class="ch-head">
       ${photo}
-      <h1 class="ch-h1">${esc(_CV.nom) || "Votre nom"}</h1>
-      <p class="ch-role">${esc(_CV.titre) || "Votre titre"}</p>
+      <h1 class="ch-h1">${esc(_CV.nom) || L().defautNom}</h1>
+      <p class="ch-role">${esc(_CV.titre) || L().defautTitre}</p>
       <p class="ch-contact">${contactLines.join("<br>")}</p>
     </div>
   ` + sectionsOrdonnees(sections);

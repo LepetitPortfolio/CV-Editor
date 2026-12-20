@@ -316,6 +316,16 @@ function renderCustomisationTab()
 
   return `
       <div class="field">
+        <label>
+          Langue des libellés du CV
+          ${tip("Traduit les titres de sections et les textes écrits par l'éditeur (Profil, Formation, « - aujourd'hui »…). Vos contenus ne sont jamais traduits.")}
+        </label>
+        <select data-bind="customisation.langue" id="cv-langue">
+          <option value="fr">Français</option>
+          <option value="en">English</option>
+        </select>
+      </div>
+      <div class="field">
         <label>Template :</label>
         <select data-bind="customisation.Template">
         ${CV_TEMPLATES.map((t) => `<option value="${t.index}" ${parseInt(c.customisation.Template) === t.index ? "selected" : ""}>${esc(t.label)}</option>`).join("")}
