@@ -97,6 +97,19 @@ function joindreLiens(items, parLigne)
   return groupes.join("<br>");
 }
 
+// Missions d'une expérience : liste à puces (défaut) ou texte
+// continu (formatMissions === "texte") — les lignes sont alors
+// jointes par des espaces dans un seul paragraphe.
+function missionsHtml(e, ulClass)
+{
+  const ms = (e.missions || []).filter(Boolean);
+  if (!ms.length) return "";
+  if ((e.formatMissions || "liste") === "texte")
+    return `<p class="missions-texte">${ms.map(esc).join(" ")}</p>`;
+  const items = ms.map((m) => `<li>${esc(m)}</li>`).join("");
+  return ulClass ? `<ul class="${ulClass}">${items}</ul>` : `<ul>${items}</ul>`;
+}
+
 // Rend les sections dans l'ordre choisi (customisation.ordreSections,
 // réglé dans l'onglet Personnalisation). Chaque template construit un
 // map { clé: html } (clés de SECTION_KEYS) puis délègue ici : l'ordre
@@ -300,7 +313,7 @@ function PreviewModerneCV(_CV)
   const exps = rubrique("Experiences", _CV.experiences).map((e) => `
     <h3 class="tm-h3">${esc(e.poste) || L().defautPoste}${e.entreprise ? " — " + esc(e.entreprise) : ""}</h3>
     <p class="tm-job-meta">${esc(e.debut)}${e.fin ? " - " + esc(e.fin) : " - " + L().aujourdhui}${e.lieu ? " · " + esc(e.lieu) : ""}</p>
-    ${e.missions.filter(Boolean).length ? `<ul class="tm-ul">${e.missions.filter(Boolean).map((m) => `<li>${esc(m)}</li>`).join("")}</ul>` : ""}
+    ${missionsHtml(e, "tm-ul")}
   `).join("");
 
   // Compétences : intitulé en gras aligné, comme ta maquette

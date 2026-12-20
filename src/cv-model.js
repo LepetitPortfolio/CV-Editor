@@ -199,12 +199,12 @@ const SCHEMA_BOOLEENS = [];
 const SCHEMA_OBJETS = ["adresse"];
 const SCHEMA_LISTES =
 {
-  otherlinks:          { chaines: ["libelle", "url"],                                  listes: [] },
-  experiences:         { chaines: ["poste", "entreprise", "lieu", "debut", "fin"],    listes: ["missions"] },
-  formations:          { chaines: ["intitule", "lieu", "annee"],                      listes: [] },
-  competences:         { chaines: ["intitule", "valeur"],                             listes: [] },
-  softskill:           { chaines: ["libelle", "desc"],                                listes: [] },
-  autresinformations:  { chaines: ["libelle"],                                         listes: ["informations"] }
+  otherlinks:          { chaines: ["libelle", "url"],                                        listes: [] },
+  experiences: { chaines: ["poste", "entreprise", "lieu", "debut", "fin", "formatMissions"], listes: ["missions"] },
+  formations:          { chaines: ["intitule", "lieu", "annee"],                             listes: [] },
+  competences:         { chaines: ["intitule", "valeur"],                                    listes: [] },
+  softskill:           { chaines: ["libelle", "desc"],                                       listes: [] },
+  autresinformations:  { chaines: ["libelle"],                                               listes: ["informations"] }
 };
 const SCHEMA_CUSTO_NUM = ["Template", "police", "taille", "espacement", "liensParLigne", "photoAncre", "photoForme", "photoCadre", "photoTaille"];
 const SCHEMA_CUSTO_COULEURS = ["couleurprincipale", "couleursecondaire", "couleurtertiaire"];

@@ -10,7 +10,7 @@
 // AJOUT — crée un nouvel élément dans le JSON du CV
 const ADD_ACTIONS =
 {
-  "btn-add-exp":       () => cv.experiences.push({ poste: "", entreprise: "", lieu: "", debut: "", fin: "", missions: [""] }),
+  "btn-add-exp":       () => cv.experiences.push({ poste: "", entreprise: "", lieu: "", debut: "", fin: "", formatMissions: "liste", missions: [""] }),
   "btn-add-link":      () => cv.otherlinks.push({ libelle: "", url: "" }),
   "btn-add-edu":       () => cv.formations.push({ intitule: "", lieu: "", annee: "" }),
   "btn-add-comp":      () => cv.competences.push({ intitule: "", valeur: "" }),

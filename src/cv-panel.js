@@ -180,6 +180,12 @@ function renderExperiencesTab()
           <div class="field"><label>Début ${tip("Format MM/AAAA — ex. 03/2021.")}</label><input data-exp="${i}" data-key="debut" value="${esc(e.debut)}"></div>
           <div class="field"><label>Fin ${tip("Format MM/AAAA — vide = poste en cours.")}</label><input data-exp="${i}" data-key="fin" value="${esc(e.fin)}"></div>
         </div>
+        <div class="field"><label>Format des missions</label>
+          <select data-exp="${i}" data-key="formatMissions">
+            <option value="liste" ${(e.formatMissions || "liste") === "liste" ? "selected" : ""}>Liste à puces</option>
+            <option value="texte" ${(e.formatMissions || "liste") === "texte" ? "selected" : ""}>Texte continu</option>
+          </select>
+        </div>
         <div class="field" style="margin-top:.7rem"><label>Missions ${tip("Une mission par ligne : chaque ligne devient une puce sur le CV.")}</label>
           <textarea data-exp="${i}" data-key="missions" rows="4">${esc(e.missions.join("\n"))}</textarea>
         </div>
