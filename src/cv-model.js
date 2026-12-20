@@ -46,7 +46,6 @@ const DEFAULT_CV =
   nom: "Gérard Bouchard",
   photo : "",
   titre: "",
-  langue: "fr",
   accroche: "",
   adresse:
   {
@@ -100,6 +99,7 @@ const DEFAULT_CV =
   customisation :
   {
     Template : 0,
+    langue: "fr",
     photoAncre : 0,
     photoForme : 0,
     photoCadre : 0,
@@ -661,5 +661,5 @@ const LIBELLES_CV =
 // (absent, null, typo d'un JSON importé — la validation nettoie déjà).
 function cvLangue()
 {
-  return cv.customisation?.langue === "fr" ? "fr" : "en";
+  return cv.customisation?.langue === "en" ? "en" : "fr";
 }
