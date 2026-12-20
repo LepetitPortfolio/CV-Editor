@@ -104,8 +104,8 @@ function missionsHtml(e, ulClass)
 {
   const ms = (e.missions || []).filter(Boolean);
   if (!ms.length) return "";
-  if ((e.formatMissions || "liste") === "texte")
-    return `<p class="missions-texte">${ms.map(esc).join(" ")}</p>`;
+  if ((e.formatMissions || "texte") === "texte")
+    return `<p class="missions-texte">${ms.map(esc).join("<br>")}</p>`;
   const items = ms.map((m) => `<li>${esc(m)}</li>`).join("");
   return ulClass ? `<ul class="${ulClass}">${items}</ul>` : `<ul>${items}</ul>`;
 }

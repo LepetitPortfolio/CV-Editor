@@ -186,7 +186,7 @@ function renderExperiencesTab()
             <option value="texte" ${(e.formatMissions || "liste") === "texte" ? "selected" : ""}>Texte continu</option>
           </select>
         </div>
-        <div class="field" style="margin-top:.7rem"><label>Missions ${tip("Une mission par ligne : chaque ligne devient une puce sur le CV.")}</label>
+        <div class="field" style="margin-top:.7rem"><label>Missions</label>
           <textarea data-exp="${i}" data-key="missions" rows="4">${esc(e.missions.join("\n"))}</textarea>
         </div>
       </div>`).join("")

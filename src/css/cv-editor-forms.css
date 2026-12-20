@@ -132,7 +132,7 @@
   box-shadow: 0 0 0 1px var(--editor-accent);
 }
 
-.missions-texte { margin: .2rem 0 .4rem; }
+.missions-texte { margin: .2rem 0 .4rem; line-height: 1.5; }
 
 /* Cible de survol pendant un drag : filet accentué en haut */
 .drop-target { box-shadow: 0 -2px 0 0 var(--editor-accent); }
