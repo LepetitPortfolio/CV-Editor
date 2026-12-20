@@ -16,6 +16,12 @@ function rubriqueVisible(key)
   return cv.customisation?.["affiche" + key] !== false;
 }
 
+// Accroche / profil : titre de section + paragraphe, vide si rien à afficher.
+function accroche(acc, titre)
+{
+  return acc && acc.trim() ? `<h2 class="tm-h2">${esc(titre)}</h2><p class="tm-p">${esc(acc)}</p>` : "";
+}
+
 // Renvoie la collection si sa rubrique est visible, [] sinon —
 // ainsi les map()/filter()/join() produisent naturellement du vide.
 // En bonus : les entrées masquées individuellement (item.affiche ===
@@ -186,7 +192,7 @@ function PreviewClassiqueCV(_CV)
   const photo = _CV.photo ? `<img class="cv-photo" src="${esc(_CV.photo)}"  alt="" />` : "";
 
   const contacts = `
-                    <div class="cv-contact"><strong>Adresse : </strong><br>${esc(_CV.adresse.ligne1) || ""}${esc(_CV.adresse.ligne2) ? `<br>${esc(_CV.adresse.ligne2)}` : ""}</div>
+                    <div class="cv-contact"><strong>${L().addresse} : </strong><br>${esc(_CV.adresse.ligne1) || ""}${esc(_CV.adresse.ligne2) ? `<br>${esc(_CV.adresse.ligne2)}` : ""}</div>
                     <div class="cv-contact">${[esc(_CV.adresse.codePostal), esc(_CV.adresse.ville), esc(_CV.adresse.pays)].filter(Boolean).map((s) => s.trim()).filter(Boolean).join(" ")}</div>
                     <div class="cv-contact"><strong>Tel : </strong>${esc(_CV.tel) || L().defautTel}</div>
                     <div class="cv-contact"><strong>Mail : </strong>${esc(_CV.email) || L().defautMail}</div>
@@ -238,7 +244,7 @@ function PreviewClassiqueCV(_CV)
 
   const sections =
   {
-    Accroche: rubriqueVisible("Accroche") ? accroche(_CV.accroche, L().profil) : "",
+    Accroche: rubriqueVisible("Accroche") && (_CV.accroche || "").trim() ? `<p class="tm-accroche"><em>${esc(_CV.accroche)}</em></p>` : "",
     Experiences: exps ? `<h2 class="tm-h2">${L().experiences}</h2>${exps}` : "",
     Competences: skills ? `<h2 class="tm-h2">${L().competences}</h2>${skills}` : "",
     Softskill: rubriqueVisible("Softskill") && (softsk || (_CV.softskillSynthese || "").trim()) ? `<h2 class="tm-h2">${L().qualites}</h2>${syntheseSoftskill(_CV, "tm-p")}${softsk}` : "",
@@ -290,8 +296,6 @@ function PreviewModerneCV(_CV)
     links
   ].filter(Boolean);
 
-  const accroche = (acc, titre) => acc && acc.trim() ? `<h2 class="tm-h2">${esc(titre)}</h2><p class="tm-p">${esc(acc)}</p>` : "";
-
   // Expériences : « Poste — Entreprise » + dates · lieu
   const exps = rubrique("Experiences", _CV.experiences).map((e) => `
     <h3 class="tm-h3">${esc(e.poste) || L().defautPoste}${e.entreprise ? " — " + esc(e.entreprise) : ""}</h3>
@@ -324,7 +328,7 @@ function PreviewModerneCV(_CV)
 
   const sections =
   {
-    Accroche: rubriqueVisible("Accroche") ? accroche(_CV.accroche, L().profil) : "",
+    Accroche: rubriqueVisible("Accroche") && (_CV.accroche || "").trim() ? `<p class="tm-accroche"><em>${esc(_CV.accroche)}</em></p>` : "",
     Experiences: exps ? `<h2 class="tm-h2">${L().experiences}</h2>${exps}` : "",
     Competences: skills ? `<h2 class="tm-h2">${L().competences}</h2>${skills}` : "",
     Softskill: rubriqueVisible("Softskill") && (softsk || (_CV.softskillSynthese || "").trim()) ? `<h2 class="tm-h2">${L().qualites}</h2>${syntheseSoftskill(_CV, "tm-p")}${softsk}` : "",
@@ -419,7 +423,7 @@ function PreviewMinimalisteCV(_CV)
 
   const sections =
   {
-    Accroche: rubriqueVisible("Accroche") ? accroche(_CV.accroche, L().profil) : "",
+    Accroche: rubriqueVisible("Accroche") && (_CV.accroche || "").trim() ? `<p class="tm-accroche"><em>${esc(_CV.accroche)}</em></p>` : "",
     Experiences: exps ? `<h2 class="tm-h2">${L().experiences}</h2>${exps}` : "",
     Competences: skills ? `<h2 class="tm-h2">${L().competences}</h2>${skills}` : "",
     Softskill: rubriqueVisible("Softskill") && (softsk || (_CV.softskillSynthese || "").trim()) ? `<h2 class="tm-h2">${L().qualites}</h2>${syntheseSoftskill(_CV, "tm-p")}${softsk}` : "",
@@ -508,7 +512,7 @@ function PreviewElegantSerifCV(_CV)
 
   const sections =
   {
-    Accroche: rubriqueVisible("Accroche") ? accroche(_CV.accroche, L().profil) : "",
+    Accroche: rubriqueVisible("Accroche") && (_CV.accroche || "").trim() ? `<p class="tm-accroche"><em>${esc(_CV.accroche)}</em></p>` : "",
     Experiences: exps ? `<h2 class="tm-h2">${L().experiences}</h2>${exps}` : "",
     Competences: skills ? `<h2 class="tm-h2">${L().competences}</h2>${skills}` : "",
     Softskill: rubriqueVisible("Softskill") && (softsk || (_CV.softskillSynthese || "").trim()) ? `<h2 class="tm-h2">${L().qualites}</h2>${syntheseSoftskill(_CV, "tm-p")}${softsk}` : "",
@@ -593,9 +597,9 @@ function PreviewSuisseCV(_CV)
 
   const sections =
   {
-    Accroche: rubriqueVisible("Accroche") ? accroche(_CV.accroche, L().profil) : "",
+    Accroche: rubriqueVisible("Accroche") && (_CV.accroche || "").trim() ? `<p class="tm-accroche"><em>${esc(_CV.accroche)}</em></p>` : "",
     Experiences: exps ? `<h2 class="tm-h2">${L().experiences}</h2>${exps}` : "",
-    Competences: (rubriqueVisible("Competences") && chips ? `<h2 class="ch-h2">${L().competencesCles}</h2><ul class="ch-chips">${chips}</ul>` : "") + (skills ? `${skills}` : ""),
+    Competences: skills ? `<h2 class="su-h2">${L().competences}</h2>${skills}` : "",
     Softskill: rubriqueVisible("Softskill") && (softsk || (_CV.softskillSynthese || "").trim()) ? `<h2 class="tm-h2">${L().qualites}</h2>${syntheseSoftskill(_CV, "tm-p")}${softsk}` : "",
     Formations: formations ? `<h2 class="tm-h2">${L().formation}</h2>${formations}` : "",
     Autres: autres
@@ -703,7 +707,7 @@ function PreviewCompetencesCV(_CV)
   // choisi place donc le bloc « Compétences clés » avec les détails.
   const sections =
   {
-    Accroche: rubriqueVisible("Accroche") ? accroche(_CV.accroche, L().profil) : "",
+    Accroche: rubriqueVisible("Accroche") && (_CV.accroche || "").trim() ? `<p class="tm-accroche"><em>${esc(_CV.accroche)}</em></p>` : "",
     Experiences: exps ? `<h2 class="tm-h2">${L().experiences}</h2>${exps}` : "",
     Competences: skills ? `<h2 class="tm-h2">${L().competences}</h2>${skills}` : "",
     Softskill: rubriqueVisible("Softskill") && (softsk || (_CV.softskillSynthese || "").trim()) ? `<h2 class="tm-h2">${L().qualites}</h2>${syntheseSoftskill(_CV, "tm-p")}${softsk}` : "",
