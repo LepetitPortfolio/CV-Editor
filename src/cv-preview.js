@@ -240,7 +240,7 @@ function PreviewClassiqueCV(_CV)
         <div class="cv-job-title">${esc(e.poste) || L().defautPoste} — <span class="company">${esc(e.entreprise)}</span></div>
         <div class="cv-job-dates">${esc(e.debut)}${e.fin ? " - " + esc(e.fin) : " - " + L().aujourdhui}${e.lieu ? " · " + esc(e.lieu) : ""}</div>
       </div>
-      <ul>${e.missions.filter(Boolean).map((m) => `<li>${esc(m)}</li>`).join("")}</ul>
+      ${missionsHtml(e, "")}
     </div>`).join("");
 
   const formations = rubrique("Formations", _CV.formations).map((f) => `
@@ -249,7 +249,7 @@ function PreviewClassiqueCV(_CV)
       <div>${esc(f.annee)}</div>
     </div>`).join("");
 
-    const autreinfo = rubrique("Autres", _CV.autresinformations).map((ai) => `
+  const autreinfo = rubrique("Autres", _CV.autresinformations).map((ai) => `
     <div class="cv-section-title">${esc(ai.libelle)}</div>
     <div class="cv-other-info">
       <div>${ai.informations.filter(Boolean).map((i) => `${esc(i)}`).join(" - ")}</div>
@@ -408,7 +408,7 @@ function PreviewMinimalisteCV(_CV)
   const exps = rubrique("Experiences", _CV.experiences).map((e) => `
     <h3 class="mn-h3">${esc(e.poste) || L().defautPoste}${e.entreprise ? " — " + esc(e.entreprise) : ""}</h3>
     <p class="mn-job-meta">${esc(e.debut)}${e.fin ? " - " + esc(e.fin) : " - " + L().aujourdhui}${e.lieu ? " · " + esc(e.lieu) : ""}</p>
-    ${e.missions.filter(Boolean).length ? `<ul class="mn-ul">${e.missions.filter(Boolean).map((m) => `<li>${esc(m)}</li>`).join("")}</ul>` : ""}
+    ${missionsHtml(e, "mn-ul")}
   `).join("");
 
   // Compétences : intitulé en gras aligné (comme la maquette)
@@ -497,7 +497,7 @@ function PreviewElegantSerifCV(_CV)
   const exps = rubrique("Experiences", _CV.experiences).map((e) => `
     <h3 class="es-h3">${esc(e.poste) || L().defautPoste}${e.entreprise ? " — " + esc(e.entreprise) : ""}</h3>
     <p class="es-job-meta">${esc(e.debut)}${e.fin ? " - " + esc(e.fin) : " - " + L().aujourdhui}${e.lieu ? " · " + esc(e.lieu) : ""}</p>
-    ${e.missions.filter(Boolean).length ? `<ul class="es-ul">${e.missions.filter(Boolean).map((m) => `<li>${esc(m)}</li>`).join("")}</ul>` : ""}
+    ${missionsHtml(e, "es-ul")}
   `).join("");
 
   // Compétences : intitulé en gras aligné (comme la maquette)
@@ -582,7 +582,7 @@ function PreviewSuisseCV(_CV)
   const exps = rubrique("Experiences", _CV.experiences).map((e) => `
     <h3 class="su-h3">${esc(e.poste) || L().defautPoste}${e.entreprise ? " — " + esc(e.entreprise) : ""}</h3>
     <p class="su-job-meta">${esc(e.debut)}${e.fin ? " - " + esc(e.fin) : " - " + L().aujourdhui}${e.lieu ? " · " + esc(e.lieu) : ""}</p>
-    ${e.missions.filter(Boolean).length ? `<ul class="su-ul">${e.missions.filter(Boolean).map((m) => `<li>${esc(m)}</li>`).join("")}</ul>` : ""}
+    ${missionsHtml(e, "su-ul")}
   `).join("");
 
   // Compétences : intitulé en petites majuscules, neutre (fidèle à la maquette)
@@ -702,7 +702,7 @@ function PreviewCompetencesCV(_CV)
   const exps = rubrique("Experiences", _CV.experiences).map((e) => `
     <h3 class="ch-h3">${esc(e.poste) || L().defautPoste}${e.entreprise ? " — " + esc(e.entreprise) : ""}</h3>
     <p class="ch-job-meta">${esc(e.debut)}${e.fin ? " - " + esc(e.fin) : " - " + L().aujourdhui}${e.lieu ? " · " + esc(e.lieu) : ""}</p>
-    ${e.missions.filter(Boolean).length ? `<ul class="ch-ul">${e.missions.filter(Boolean).map((m) => `<li>${esc(m)}</li>`).join("")}</ul>` : ""}
+    ${missionsHtml(e, "ch-ul")}
   `).join("");
 
   const formations = rubrique("Formations", _CV.formations).map((f) => `
