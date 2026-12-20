@@ -327,8 +327,8 @@ function renderCustomisationTab()
           ${tip("Traduit les titres de sections et les textes écrits par l'éditeur (Profil, Formation, « - aujourd'hui »…). Vos contenus ne sont jamais traduits.")}
         </label>
         <select data-bind="customisation.langue" id="cv-langue">
-          <option value="fr">Français</option>
-          <option value="en">English</option>
+          <option value="fr" ${(c.customisation.langue || "fr") === "fr" ? "selected" : ""}>Français</option>
+          <option value="en" ${(c.customisation.langue || "fr") === "en" ? "selected" : ""}>English</option>
         </select>
       </div>
       <div class="field">
