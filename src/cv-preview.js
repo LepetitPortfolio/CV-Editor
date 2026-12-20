@@ -194,7 +194,7 @@ function PreviewClassiqueCV(_CV)
   const contacts = `
                     <div class="cv-contact"><strong>${L().addresse} : </strong><br>${esc(_CV.adresse.ligne1) || ""}${esc(_CV.adresse.ligne2) ? `<br>${esc(_CV.adresse.ligne2)}` : ""}</div>
                     <div class="cv-contact">${[esc(_CV.adresse.codePostal), esc(_CV.adresse.ville), esc(_CV.adresse.pays)].filter(Boolean).map((s) => s.trim()).filter(Boolean).join(" ")}</div>
-                    <div class="cv-contact"><strong>Tel : </strong>${esc(_CV.tel) || L().defautTel}</div>
+                    <div class="cv-contact"><strong>${L().tel} : </strong>${esc(_CV.tel) || L().defautTel}</div>
                     <div class="cv-contact"><strong>Mail : </strong>${esc(_CV.email) || L().defautMail}</div>
                     ${mentionProfils(_CV) ? `<div class="cv-contact">${mentionProfils(_CV)}</div>` : ""}`
 

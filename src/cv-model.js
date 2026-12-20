@@ -629,6 +629,7 @@ const LIBELLES_CV =
   {
     profil: "Profil",
     addresse : "Adresse",
+    tel : "Tel",
     experiences: "Expérience professionnelle",
     competences: "Compétences",
     competencesCles: "Compétences clés",
@@ -645,6 +646,7 @@ const LIBELLES_CV =
   {
     profil: "Profile",
     addresse : "Adress",
+    tel : "Phone",
     experiences: "Professional experience",
     competences: "Skills",
     competencesCles: "Key skills",
