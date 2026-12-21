@@ -27,10 +27,12 @@
   color: var(--cv-principale, #000000); border-bottom: 2px solid var(--cv-principale, #000000);
   padding-bottom: 2px; margin: calc(16px * var(--cv-gap, 1)) 0 calc(6px * var(--cv-gap, 1));
 }
+
 /* Textes de contenu : accroche, lignes de compétences, infos libres */
 .cv-accroche { font-size: var(--cv-size, 12px); color: var(--cv-ink, #374151); }
 .cv-skill-line { font-size: var(--cv-size, 12px); color: var(--cv-ink, #374151); margin-bottom: calc(2px * var(--cv-gap, 1)); }
 .cv-other-info { font-size: var(--cv-size, 12px); color: var(--cv-ink, #374151); }
+
 /* Expériences : un bloc par poste, jamais coupé entre deux pages */
 .cv-job { margin-bottom: calc(12px * var(--cv-gap, 1)); break-inside: avoid; page-break-inside: avoid; }
 .cv-job-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
@@ -39,6 +41,8 @@
 .cv-job-dates { font-size: calc(var(--cv-size, 12px) * 0.92); color: var(--cv-secondaire, #6b7280); white-space: nowrap; }
 .cv-job ul { margin: calc(3px * var(--cv-gap, 1)) 0 0 18px; }
 .cv-job li { font-size: var(--cv-size, 12px); color: var(--cv-ink, #374151); margin-bottom: calc(2px * var(--cv-gap, 1)); }
+.cv-job .mt { font-size: var(--cv-size, 12px); color: var(--cv-ink, #374151); margin-bottom: calc(2px * var(--cv-gap, 1)); }
+
 /* Formations : intitulé à gauche, dates à droite, anti-coupure */
 .cv-edu { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: var(--cv-size, 12px); color: var(--cv-ink, #374151); break-inside: avoid; }
 .cv-edu strong { color: var(--cv-secondaire, #111827); }

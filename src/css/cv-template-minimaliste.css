@@ -23,6 +23,7 @@
 #cv-preview .mn-p, #cv-preview .mn-ul li { font-size: calc(var(--cv-size, 12px) * 1.1); line-height: 1.55; }
 #cv-preview .mn-ul { margin: calc(4px * var(--cv-gap, 1)) 0 calc(2px * var(--cv-gap, 1)); padding-left: 18px; }
 #cv-preview .mn-ul li::marker { color: var(--cv-principale, #0f766e); }
+#cv-preview .mn-mt { font-size: calc(var(--cv-size, 12px) * 1.1); line-height: 1.55; }
 
 /* Compétences : intitulé en gras aligné */
 #cv-preview .mn-skills { font-size: calc(var(--cv-size, 12px) * 1.1); line-height: 1.7; margin: calc(3px * var(--cv-gap, 1)) 0; }

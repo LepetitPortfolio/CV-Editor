@@ -107,7 +107,7 @@ function missionsHtml(e, ulClass)
   }
   if ((e.formatMissions || "texte") === "texte")
   {
-    return ulClass ? `<p class="${ulClass}">${ms.map(esc).join("<br>")}</p>` : `<p>${ms.map(esc).join("<br>")}</p>`;
+    return ulClass ? `<p class="${ulClass}">${ms.map(esc).join("<br>")}</p>` : `<p class="mt">${ms.map(esc).join("<br>")}</p>`;
   }
 
   const items = ms.map((m) => `<li>${esc(m)}</li>`).join("");
@@ -318,7 +318,7 @@ function PreviewModerneCV(_CV)
   const exps = rubrique("Experiences", _CV.experiences).map((e) => `
     <h3 class="tm-h3">${esc(e.poste) || L().defautPoste}${e.entreprise ? " — " + esc(e.entreprise) : ""}</h3>
     <p class="tm-job-meta">${esc(e.debut)}${e.fin ? " - " + esc(e.fin) : " - " + L().aujourdhui}${e.lieu ? " · " + esc(e.lieu) : ""}</p>
-    ${missionsHtml(e, "tm-ul")}
+    ${missionsHtml(e, "tm-mt")}
   `).join("");
 
   // Compétences : intitulé en gras aligné, comme ta maquette
@@ -413,7 +413,7 @@ function PreviewMinimalisteCV(_CV)
   const exps = rubrique("Experiences", _CV.experiences).map((e) => `
     <h3 class="mn-h3">${esc(e.poste) || L().defautPoste}${e.entreprise ? " — " + esc(e.entreprise) : ""}</h3>
     <p class="mn-job-meta">${esc(e.debut)}${e.fin ? " - " + esc(e.fin) : " - " + L().aujourdhui}${e.lieu ? " · " + esc(e.lieu) : ""}</p>
-    ${missionsHtml(e, "mn-ul")}
+    ${missionsHtml(e, "mn-mt")}
   `).join("");
 
   // Compétences : intitulé en gras aligné (comme la maquette)
@@ -502,7 +502,7 @@ function PreviewElegantSerifCV(_CV)
   const exps = rubrique("Experiences", _CV.experiences).map((e) => `
     <h3 class="es-h3">${esc(e.poste) || L().defautPoste}${e.entreprise ? " — " + esc(e.entreprise) : ""}</h3>
     <p class="es-job-meta">${esc(e.debut)}${e.fin ? " - " + esc(e.fin) : " - " + L().aujourdhui}${e.lieu ? " · " + esc(e.lieu) : ""}</p>
-    ${missionsHtml(e, "es-ul")}
+    ${missionsHtml(e, "es-mt")}
   `).join("");
 
   // Compétences : intitulé en gras aligné (comme la maquette)
@@ -587,7 +587,7 @@ function PreviewSuisseCV(_CV)
   const exps = rubrique("Experiences", _CV.experiences).map((e) => `
     <h3 class="su-h3">${esc(e.poste) || L().defautPoste}${e.entreprise ? " — " + esc(e.entreprise) : ""}</h3>
     <p class="su-job-meta">${esc(e.debut)}${e.fin ? " - " + esc(e.fin) : " - " + L().aujourdhui}${e.lieu ? " · " + esc(e.lieu) : ""}</p>
-    ${missionsHtml(e, "su-ul")}
+    ${missionsHtml(e, "su-mt")}
   `).join("");
 
   // Compétences : intitulé en petites majuscules, neutre (fidèle à la maquette)
@@ -707,7 +707,7 @@ function PreviewCompetencesCV(_CV)
   const exps = rubrique("Experiences", _CV.experiences).map((e) => `
     <h3 class="ch-h3">${esc(e.poste) || L().defautPoste}${e.entreprise ? " — " + esc(e.entreprise) : ""}</h3>
     <p class="ch-job-meta">${esc(e.debut)}${e.fin ? " - " + esc(e.fin) : " - " + L().aujourdhui}${e.lieu ? " · " + esc(e.lieu) : ""}</p>
-    ${missionsHtml(e, "ch-ul")}
+    ${missionsHtml(e, "ch-mt")}
   `).join("");
 
   const formations = rubrique("Formations", _CV.formations).map((f) => `
