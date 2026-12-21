@@ -55,9 +55,7 @@ function syntheseSoftskill(_CV, classe)
 function mentionProfils(_CV)
 {
   return (_CV.profils || [])
-    .map((p) => p && PROFILS_PAR_ID[p.id]
-      ? esc(String(p.libelle || "").trim() || PROFILS_PAR_ID[p.id].libelle)
-      : "")
+    .map((p) => p && PROFILS_PAR_ID[p.id] ? esc(String(p.libelle || "").trim() || PROFILS_PAR_ID[p.id].libelle) : "")
     .filter(Boolean)
     .join(" · ");
 }
@@ -103,10 +101,17 @@ function joindreLiens(items, parLigne)
 function missionsHtml(e, ulClass)
 {
   const ms = (e.missions || []).filter(Boolean);
-  if (!ms.length) return "";
+  if (!ms.length) 
+  {
+    return "";
+  }
   if ((e.formatMissions || "texte") === "texte")
-    return `<p class="missions-texte">${ms.map(esc).join("<br>")}</p>`;
+  {
+    return ulClass ? `<p class="${ulClass}">${ms.map(esc).join("<br>")}</p>` : `<p>${ms.map(esc).join("<br>")}</p>`;
+  }
+
   const items = ms.map((m) => `<li>${esc(m)}</li>`).join("");
+  
   return ulClass ? `<ul class="${ulClass}">${items}</ul>` : `<ul>${items}</ul>`;
 }
 
